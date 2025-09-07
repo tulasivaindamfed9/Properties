@@ -1,0 +1,45 @@
+/* About Page Styling */
+.about-section {
+  padding: 50px 0;
+  line-height: 1.7;
+}
+
+.about-title {
+  color: #0d6efd; /* Bootstrap primary color */
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.about-lead {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.about-text {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.about-image {
+  border-radius: 12px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.about-image:hover {
+  transform: scale(1.03);
+}
+
+.about-list li {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.about-list li::before {
+  content: "✔️";
+  margin-right: 8px;
+  color: #0d6efd;
+}
