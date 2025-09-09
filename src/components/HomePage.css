@@ -9,7 +9,7 @@ h2,button{
   /* https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7 */
   background: url("https://picsum.photos/seed/xGHa3a2tF/3343/2028") 
     no-repeat center center/cover;
-  height: 80vh;
+  height: 100vh;
   position: relative;
 }
 

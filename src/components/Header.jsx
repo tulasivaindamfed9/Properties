@@ -1,10 +1,17 @@
 // src/components/Header.jsx
-import React from "react";
+import React, { useState } from "react";
 import { NavLink } from "react-router-dom"; 
 
 import "./Header.css";
 
-const Header = () => {
+const Header = () => { const [activeTab, setActiveTab] = useState("login");
+
+  const handleTabClick = (tab) => {
+    setActiveTab(tab);
+  };
+
+
+
   return (
     <header className="header shadow-sm">
       <nav className="navbar navbar-expand-lg navbar-light bg-white">
@@ -61,15 +68,68 @@ const Header = () => {
               </li>
             </ul>
 
-            {/* Login/Register buttons */}
-            <div>
-              <NavLink to="/login" className="btn btn-primary me-2">
-                Login
-              </NavLink>
-              <NavLink to="/signup" className="btn btn-outline-primary">
-                Register
-              </NavLink>
-            </div>
+          
+
+  {/* Combined Login / Register button with two clickable areas */}
+  <div
+  className="d-flex align-items-center justify-content-center p-0"
+  style={{
+    backgroundColor: "darkblue",
+    borderRadius: "2rem",
+    overflow: "hidden",
+    boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
+    padding: "0.5rem 1rem",
+  }}
+>
+  <NavLink
+    to="/login"
+    className="btn text-white fw-semibold px-4 py-2"
+    style={{
+      background: "none",
+      border: "none",
+      color: "white",
+      textDecoration: "none",
+      fontSize: "1.2rem", // Increased font size
+    }}
+    onClick={() => handleTabClick("login")}
+  >
+    <span
+      style={{
+        borderBottom: activeTab === "login" ? "2px solid #fff" : "none",
+        // paddingBottom: "2px",
+      }}
+    >
+      Login
+    </span>
+  </NavLink>
+
+  {/* Slash separator */}
+  <span style={{ color: "white", fontSize: "1.2rem" }}>/</span>
+
+  <NavLink
+    to="/signup"
+    className="btn text-white fw-semibold px-4 py-2"
+    style={{
+      background: "none",
+      border: "none",
+      color: "white",
+      textDecoration: "none",
+      fontSize: "1.2rem", // Increased font size
+    }}
+    onClick={() => handleTabClick("register")}
+  >
+    <span
+      style={{
+        borderBottom: activeTab === "register" ? "2px solid #fff" : "none",
+        // paddingBottom: "2px",
+      }}
+    >
+      Register
+    </span>
+  </NavLink>
+</div>
+
+
           </div>
         </div>
       </nav>
